@@ -1,0 +1,60 @@
+### **Step 1: Creating a View for Employee Names & Departments**
+A **view** is a virtual table that displays specific columns from an actual table. Here’s how you create a view that shows only employee names and their departments:
+
+```sql
+CREATE VIEW employee_view AS
+SELECT name, department
+FROM employees;
+```
+
+### **Step 2: When to Create an Index?**
+Indexes improve query performance, especially when filtering or joining large datasets. You should create an **index** when:
+- The column is frequently used in search conditions (`WHERE` clause).
+- It appears in `JOIN` operations.
+- The dataset is large and queries are slow.
+
+For example, to speed up searches by employee name:
+
+```sql
+CREATE INDEX idx_employee_name ON employees(name);
+```
+
+### **Step 3: Querying the View to Retrieve Customers**
+Now, let's create a **view** for customers who have **total order value above 5000** in a specific city.
+
+```sql
+CREATE VIEW high_value_customers AS
+SELECT c.customer_id, c.name, c.city, SUM(o.order_total) AS total_order_value
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.name, c.city
+HAVING SUM(o.order_total) > 5000;
+```
+
+To retrieve customers from **Chennai**, we query the view:
+
+```sql
+SELECT * FROM high_value_customers WHERE city = 'Chennai';
+```
+
+### **Step 4: Filtering View Data**
+To filter data dynamically, use queries on the view, such as filtering by customer name:
+
+```sql
+SELECT * FROM high_value_customers WHERE name LIKE '%Raj%';
+```
+
+### **Step 5: Retrieving Customer and Order Details**
+If you need customer information **along with their orders**, you can create another view:
+
+```sql
+CREATE VIEW customer_orders AS
+SELECT c.customer_id, c.name, o.order_id, o.order_date, o.order_total
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id;
+```
+
+To retrieve details for a specific customer:
+
+```sql
+SELECT * FROM customer_orders WHERE customer_id = 102;

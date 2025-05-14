@@ -1,0 +1,105 @@
+Let's systematically create and manage these tables while implementing the necessary queries!
+
+---
+
+### **Step 1: Creating the Tables**
+```sql
+CREATE TABLE SALESMAN (
+    Salesman_id INT PRIMARY KEY,
+    Name VARCHAR(100),
+    City VARCHAR(50),
+    Commission DECIMAL(5,2)
+);
+
+CREATE TABLE CUSTOMER (
+    Customer_id INT PRIMARY KEY,
+    Cust_Name VARCHAR(100),
+    City VARCHAR(50),
+    Grade INT,
+    Salesman_id INT,
+    FOREIGN KEY (Salesman_id) REFERENCES SALESMAN(Salesman_id)
+);
+
+CREATE TABLE ORDERS (
+    Ord_No INT PRIMARY KEY,
+    Purchase_Amt DECIMAL(10,2),
+    Ord_Date DATE,
+    Customer_id INT,
+    Salesman_id INT,
+    FOREIGN KEY (Customer_id) REFERENCES CUSTOMER(Customer_id),
+    FOREIGN KEY (Salesman_id) REFERENCES SALESMAN(Salesman_id)
+);
+```
+
+---
+
+### **Step 2: Find Salesmen with More Than One Customer**
+```sql
+SELECT s.Name, s.Salesman_id, COUNT(c.Customer_id) AS Total_Customers
+FROM SALESMAN s
+JOIN CUSTOMER c ON s.Salesman_id = c.Salesman_id
+GROUP BY s.Salesman_id, s.Name
+HAVING COUNT(c.Customer_id) > 1;
+```
+
+---
+
+### **Step 3: Using UNION to Indicate Salesmen with and Without Customers**
+```sql
+SELECT s.Name, s.City, 'Has Customers' AS Status
+FROM SALESMAN s
+JOIN CUSTOMER c ON s.Salesman_id = c.Salesman_id
+
+UNION
+
+SELECT s.Name, s.City, 'No Customers' AS Status
+FROM SALESMAN s
+WHERE s.Salesman_id NOT IN (SELECT Salesman_id FROM CUSTOMER);
+```
+---
+
+### **Step 4: Create a View for the Salesman with the Highest Order of the Day**
+```sql
+CREATE VIEW TopSalesman AS
+SELECT s.Salesman_id, s.Name, o.Ord_Date, MAX(o.Purchase_Amt) AS Max_Purchase
+FROM SALESMAN s
+JOIN ORDERS o ON s.Salesman_id = o.Salesman_id
+GROUP BY s.Salesman_id, s.Name, o.Ord_Date;
+```
+
+---
+
+### **Step 5: Perform the DELETE Operation (Cascade Orders Deletion)**
+```sql
+DELETE FROM ORDERS WHERE Salesman_id = 1000;
+DELETE FROM SALESMAN WHERE Salesman_id = 1000;
+```
+
+---
+
+### **Step 6: Demonstrate Triggers for Automated Actions**
+#### **Trigger to Ensure Orders Are Deleted When a Salesman Is Removed**
+```sql
+CREATE TRIGGER DeleteSalesmanTrigger
+BEFORE DELETE ON SALESMAN
+FOR EACH ROW
+BEGIN
+    DELETE FROM ORDERS WHERE Salesman_id = OLD.Salesman_id;
+END;
+```
+
+#### **Trigger to Prevent Salesman Commission Drop Below a Certain Level**
+```sql
+CREATE TRIGGER EnsureMinimumCommission
+BEFORE UPDATE ON SALESMAN
+FOR EACH ROW
+BEGIN
+    IF NEW.Commission < 5 THEN
+        SET NEW.Commission = 5;
+    END IF;
+END;
+```
+
+---
+
+This structured approach ensures data integrity, optimized queries, and automated triggers for real-time operations. Do you want indexing strategies for better query performance? 🚀

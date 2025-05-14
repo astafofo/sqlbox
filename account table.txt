@@ -1,0 +1,72 @@
+### **Step 1: Create the Account Table**
+We select `Account_No` as the **primary key** to uniquely identify each account.
+
+```sql
+CREATE TABLE Account (
+    Account_No VARCHAR(20) PRIMARY KEY,
+    Cust_Name VARCHAR(100),
+    Branch_Name VARCHAR(50),
+    Account_Balance DECIMAL(15,2),
+    Account_Type VARCHAR(50)
+);
+```
+
+---
+
+### **Step 2: Display Cust Name and Account No for a Specific Branch**
+To retrieve customer details from a given branch:
+
+```sql
+SELECT Cust_Name, Account_No FROM Account WHERE Branch_Name = 'Branch_Name';
+```
+
+---
+
+### **Step 3: Display Names and Account Types of Customers with Balance > 10,000**
+To retrieve customers with high account balances:
+
+```sql
+SELECT Cust_Name, Account_Type FROM Account WHERE Account_Balance > 10000;
+```
+
+---
+
+### **Step 4: Add Cust Date of Birth to Account Table**
+To modify the table structure and add a new column:
+
+```sql
+ALTER TABLE Account ADD COLUMN Cust_DOB DATE;
+```
+
+---
+
+### **Step 5: Display Accounts with Balance < 1,000**
+To retrieve customers with low balances:
+
+```sql
+SELECT Account_No, Cust_Name, Branch_Name FROM Account WHERE Account_Balance < 1000;
+```
+
+---
+
+### **Step 6: Write a Stored Procedure**
+A **stored procedure** retrieves customers with a balance above a user-defined amount:
+
+```sql
+DELIMITER //
+
+CREATE PROCEDURE GetCustomersAboveBalance(IN min_balance DECIMAL(15,2))
+BEGIN
+    SELECT Cust_Name, Account_No, Account_Balance
+    FROM Account
+    WHERE Account_Balance > min_balance;
+END //
+
+DELIMITER ;
+```
+
+To execute the procedure for accounts with a balance above **5,000**:
+
+```sql
+CALL GetCustomersAboveBalance(5000);
+```

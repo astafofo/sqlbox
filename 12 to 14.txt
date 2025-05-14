@@ -1,0 +1,117 @@
+
+---
+
+## **12. Creating an Index for Faster Query Performance**
+Indexes improve **search speed** in large databases. Here’s how to **create, query, and optimize indexing**.
+
+### **Step 1: Create the Products Table**
+```sql
+CREATE TABLE Products (
+    Product_ID INT PRIMARY KEY,
+    Product_Name VARCHAR(100),
+    Price DECIMAL(10,2)
+);
+```
+
+### **Step 2: Insert Sample Data**
+```sql
+INSERT INTO Products (Product_ID, Product_Name, Price) VALUES
+(1, 'Laptop', 70000),
+(2, 'Phone', 50000),
+(3, 'Tablet', 30000);
+```
+
+### **Step 3: Create an Index on the Product Name**
+```sql
+CREATE INDEX idx_product_name ON Products (Product_Name);
+```
+
+### **Step 4: Query Using Index**
+```sql
+SELECT * FROM Products WHERE Product_Name = 'Laptop';
+```
+
+### **Expected Output**
+- **Speeds up retrieval** of **Laptop** without scanning the entire table.
+
+### **Use Cases**
+- Optimizing **search queries** in large datasets.
+- Improving **performance** for frequently accessed columns.
+
+---
+
+## **13. Creating a Stored Procedure for Employee Salary Updates**
+Stored procedures allow reusable SQL operations.
+
+### **Step 1: Create the Employee Table**
+```sql
+CREATE TABLE Employee (
+    Emp_ID INT PRIMARY KEY,
+    Emp_Name VARCHAR(100),
+    Salary DECIMAL(10,2),
+    Dept_ID INT
+);
+```
+
+### **Step 2: Insert Sample Data**
+```sql
+INSERT INTO Employee (Emp_ID, Emp_Name, Salary, Dept_ID) VALUES
+(101, 'Alice Johnson', 60000, 1),
+(102, 'Bob Williams', 50000, 2);
+```
+
+### **Step 3: Create a Stored Procedure**
+```sql
+CREATE PROCEDURE UpdateSalary(IN empID INT, IN increment DECIMAL(10,2))
+BEGIN
+    UPDATE Employee SET Salary = Salary + increment WHERE Emp_ID = empID;
+END;
+```
+
+### **Step 4: Execute Stored Procedure**
+```sql
+CALL UpdateSalary(101, 5000);
+```
+
+### **Expected Output**
+- Alice’s salary **increases** by **₹5000**.
+
+### **Use Cases**
+- Automating **salary increments**.
+- Reusing **complex queries** efficiently.
+
+---
+
+## **14. Implementing Database Security Measures**
+Security is **critical** for protecting sensitive data.
+
+### **Step 1: Create the Users Table**
+```sql
+CREATE TABLE Users (
+    User_ID INT PRIMARY KEY,
+    Username VARCHAR(100),
+    Password VARCHAR(100)
+);
+```
+
+### **Step 2: Use Hashed Password Storage (Prevent SQL Injection)**
+```sql
+UPDATE Users SET Password = HASHBYTES('SHA2_256', 'mypassword') WHERE User_ID = 1;
+```
+
+### **Step 3: Restrict Unauthorized Access**
+```sql
+GRANT SELECT, INSERT ON Users TO Authenticated_User;
+REVOKE DELETE ON Users FROM Guest_User;
+```
+
+### **Expected Output**
+- Securely stored passwords & **controlled access**.
+
+### **Use Cases**
+- Preventing **data breaches**.
+- Ensuring **access restrictions**.
+
+---
+
+Would you like me to continue with **complex joins, triggers, backup & recovery strategies**? Let me know! 🚀

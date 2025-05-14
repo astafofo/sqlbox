@@ -1,0 +1,75 @@
+### **Step 1: Creating the Tables**
+```sql
+CREATE TABLE CUSTOMER (
+    CID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Address VARCHAR(255),
+    City VARCHAR(50),
+    Mobile_No VARCHAR(15)
+);
+
+CREATE TABLE `ORDER` (
+    C_ID INT,
+    P_ID INT,
+    P_Name VARCHAR(100),
+    P_COST DECIMAL(10,2),
+    PRIMARY KEY (C_ID, P_ID),
+    FOREIGN KEY (C_ID) REFERENCES CUSTOMER(CID)
+);
+```
+---
+
+### **Step 2: List Customer Names & Addresses for Orders Above 500**
+```sql
+SELECT c.Name, c.Address 
+FROM CUSTOMER c
+JOIN `ORDER` o ON c.CID = o.C_ID
+WHERE o.P_COST > 500;
+```
+---
+
+### **Step 3: List Product Names Where Cost >= 1000**
+```sql
+SELECT P_Name 
+FROM `ORDER`
+WHERE P_COST >= 1000;
+```
+---
+
+### **Step 4: List Products Ordered by Customers from 'Delhi'**
+```sql
+SELECT DISTINCT o.P_Name 
+FROM `ORDER` o
+JOIN CUSTOMER c ON o.C_ID = c.CID
+WHERE c.City = 'Delhi';
+```
+---
+
+### **Step 5: Add Column "Email_ID" to CUSTOMER Table**
+```sql
+ALTER TABLE CUSTOMER ADD COLUMN Email_ID VARCHAR(100);
+```
+---
+
+### **Step 6: Demonstrate a User-Defined Function**
+A **User-Defined Function (UDF)** can help retrieve total spending by a specific customer:
+
+```sql
+DELIMITER //
+
+CREATE FUNCTION GetTotalSpent(customer_id INT) RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    DECLARE total DECIMAL(10,2);
+    SELECT SUM(P_COST) INTO total
+    FROM `ORDER`
+    WHERE C_ID = customer_id;
+    RETURN total;
+END //
+
+DELIMITER ;
+```
+To execute:
+```sql
+SELECT GetTotalSpent(101) AS Total_Spent;
+```

@@ -1,0 +1,198 @@
+Absolutely! I'll provide a **detailed breakdown** for all SQL tasks, ensuring each starts from **table creation**, data insertion, query execution, and expected outputs. Let's continue!
+
+---
+
+## **2. Creating and Managing Departments & Employees**
+This section covers **primary and foreign keys**, database relationships, and referential integrity.
+
+### **Step 1: Create the Departments Table**
+```sql
+CREATE TABLE Departments (
+    Dept_ID INT PRIMARY KEY,
+    Dept_Name VARCHAR(100),
+    Location VARCHAR(100)
+);
+```
+
+### **Step 2: Create the Employees Table**
+```sql
+CREATE TABLE Employees (
+    Emp_ID INT PRIMARY KEY,
+    Emp_Name VARCHAR(100),
+    Emp_Salary DECIMAL(10,2),
+    Dept_ID INT,
+    FOREIGN KEY (Dept_ID) REFERENCES Departments(Dept_ID)
+);
+```
+
+### **Step 3: Insert Sample Data**
+```sql
+INSERT INTO Departments (Dept_ID, Dept_Name, Location) VALUES
+(1, 'IT', 'New York'),
+(2, 'HR', 'San Francisco'),
+(3, 'Finance', 'Chicago');
+
+INSERT INTO Employees (Emp_ID, Emp_Name, Emp_Salary, Dept_ID) VALUES
+(101, 'Alice Johnson', 60000, 1),
+(102, 'Bob Williams', 50000, 2),
+(103, 'Charlie Smith', 55000, 3);
+```
+
+### **Expected Output**
+```plaintext
+Dept_ID  | Dept_Name  | Location
+--------------------------------------
+1        | IT        | New York
+2        | HR        | San Francisco
+3        | Finance   | Chicago
+
+Emp_ID  | Emp_Name         | Emp_Salary | Dept_ID
+--------------------------------------------------
+101     | Alice Johnson    | 60000      | 1
+102     | Bob Williams     | 50000      | 2
+103     | Charlie Smith    | 55000      | 3
+```
+
+### **Step 4: Modify an Employee’s Department**
+```sql
+UPDATE Employees
+SET Dept_ID = 1
+WHERE Emp_ID = 102;
+```
+
+### **Expected Output**
+- Bob Williams **moved** to IT Department.
+
+---
+
+## **3. Querying Students Who Scored Above 80 in Mathematics**
+### **Step 1: Create the Student Table**
+```sql
+CREATE TABLE Student (
+    Student_ID INT PRIMARY KEY,
+    Student_Name VARCHAR(100),
+    Subject VARCHAR(100),
+    Score INT,
+    City VARCHAR(100)
+);
+```
+
+### **Step 2: Insert Sample Data**
+```sql
+INSERT INTO Student (Student_ID, Student_Name, Subject, Score, City) VALUES
+(1, 'Emma Brown', 'Mathematics', 85, 'Delhi'),
+(2, 'John Doe', 'Mathematics', 78, 'Mumbai'),
+(3, 'Sophia Green', 'Mathematics', 92, 'Delhi'),
+(4, 'William White', 'Science', 88, 'Chennai');
+```
+
+### **Step 3: Query Students Scoring Above 80**
+```sql
+SELECT Student_Name, Score
+FROM Student
+WHERE Subject = 'Mathematics' AND Score > 80;
+```
+
+### **Expected Output**
+```plaintext
+Student_Name  | Score
+----------------------
+Emma Brown   | 85
+Sophia Green | 92
+```
+
+---
+
+## **4. Group Employees Based on Departments & Calculate Total Salary**
+### **Step 1: Use GROUP BY**
+```sql
+SELECT Dept_ID, SUM(Emp_Salary) AS Total_Salary
+FROM Employees
+GROUP BY Dept_ID;
+```
+
+### **Expected Output**
+```plaintext
+Dept_ID  | Total_Salary
+------------------------
+1        | 110000
+2        | 50000
+3        | 55000
+```
+
+---
+
+## **5. Retrieve Products Priced Above Average**
+### **Step 1: Create Products Table**
+```sql
+CREATE TABLE Products (
+    Product_ID INT PRIMARY KEY,
+    Product_Name VARCHAR(100),
+    Price DECIMAL(10,2)
+);
+```
+
+### **Step 2: Insert Sample Data**
+```sql
+INSERT INTO Products (Product_ID, Product_Name, Price) VALUES
+(1, 'Laptop', 70000),
+(2, 'Phone', 50000),
+(3, 'Tablet', 30000);
+```
+
+### **Step 3: Query Products Priced Above Average**
+```sql
+SELECT Product_Name, Price
+FROM Products
+WHERE Price > (SELECT AVG(Price) FROM Products);
+```
+
+### **Expected Output**
+```plaintext
+Product_Name  | Price
+----------------------
+Laptop        | 70000
+Phone         | 50000
+```
+
+---
+
+## **6. Perform a Natural Join Between Students & Enrolment**
+### **Step 1: Create Enrolment Table**
+```sql
+CREATE TABLE Enrolment (
+    Student_ID INT PRIMARY KEY,
+    Course_Name VARCHAR(100),
+    FOREIGN KEY (Student_ID) REFERENCES Student(Student_ID)
+);
+```
+
+### **Step 2: Insert Sample Data**
+```sql
+INSERT INTO Enrolment (Student_ID, Course_Name) VALUES
+(1, 'Data Science'),
+(2, 'AI & ML'),
+(3, 'Cybersecurity');
+```
+
+### **Step 3: Perform a Natural Join**
+```sql
+SELECT Student.Student_Name, Enrolment.Course_Name
+FROM Student
+NATURAL JOIN Enrolment;
+```
+
+### **Expected Output**
+```plaintext
+Student_Name  | Course_Name
+----------------------------
+Emma Brown    | Data Science
+John Doe      | AI & ML
+Sophia Green  | Cybersecurity
+```
+
+---
+
+I’ve covered **table creation, insertion, updates, joins, grouping, and queries** in a structured manner. 🚀  
+
+Would you like me to continue with **Transactions, Triggers, Views, Authentication, and Indexing**? Let me know!

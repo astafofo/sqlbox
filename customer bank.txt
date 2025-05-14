@@ -1,0 +1,64 @@
+### **1. Create the Bank Table**
+```sql
+CREATE TABLE Bank (
+    s_no INT PRIMARY KEY,
+    cust_name VARCHAR(100),
+    acc_no VARCHAR(20) UNIQUE,
+    balance DECIMAL(10,2),
+    branch VARCHAR(50)
+);
+```
+
+#### **Insert Sample Data**
+```sql
+INSERT INTO Bank (s_no, cust_name, acc_no, balance, branch) VALUES
+(1, 'Alice', 'A101', 5000, 'New York'),
+(2, 'Bob', 'B202', 750, 'Chicago'),
+(3, 'Charlie', 'C303', 12000, 'Los Angeles');
+```
+
+---
+
+### **2. Select with WHERE Clause**
+Retrieve customers from `Chicago` branch:
+```sql
+SELECT * FROM Bank WHERE branch = 'Chicago';
+```
+
+---
+
+### **3. Select with Comparison Operator**
+Retrieve accounts with balance **greater than 5000**:
+```sql
+SELECT * FROM Bank WHERE balance > 5000;
+```
+
+---
+
+### **4. Update the Balance in the Second Row**
+Modify `Bob's` balance:
+```sql
+UPDATE Bank SET balance = 1500 WHERE s_no = 2;
+```
+
+---
+
+### **5. Select with BETWEEN for Balance Field**
+Retrieve accounts having a balance **between 1000 and 8000**:
+```sql
+SELECT * FROM Bank WHERE balance BETWEEN 1000 AND 8000;
+```
+
+---
+
+### **6. Write a Trigger for Balance Below 1000**
+Ensure a warning logs when a customer’s balance drops below 1000:
+```sql
+CREATE TRIGGER balance_warning_trigger
+AFTER UPDATE ON Bank
+FOR EACH ROW
+WHEN NEW.balance < 1000
+BEGIN
+    INSERT INTO audit_log (s_no, acc_no, message)
+    VALUES (NEW.s_no, NEW.acc_no, 'Low Balance Warning: Below 1000');
+END;
